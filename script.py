@@ -53,7 +53,14 @@ for entry in feed.entries[:1]:  # take only latest
         }
     )
 
-    result = ai_response.json()["choices"][0]["message"]["content"]
+    response_json = ai_response.json()
+
+if "choices" not in response_json:
+    print("AI error response:", response_json)
+    exit()
+
+result = response_json["choices"][0]["message"]["content"]
+
 
     lines = result.split("\n")
     headline = lines[0]
