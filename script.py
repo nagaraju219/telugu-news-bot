@@ -48,7 +48,7 @@ for entry in feed.entries[:1]:  # take only latest
             "Content-Type": "application/json"
         },
         json={
-            "model": "gpt-4.1-mini",
+            "model": "gpt-4o-mini",
             "messages": [{"role": "user", "content": prompt}]
         }
     )
